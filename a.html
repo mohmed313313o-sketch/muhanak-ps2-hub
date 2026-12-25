@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhanak PS2 | منصة أدوات وتطبيقات وألعاب PS2</title>
+  <style>
+    :root {
+      --bg-void: #05070e;
+      --bg-surface: rgba(14, 21, 40, 0.82);
+      --bg-elevated: rgba(19, 28, 52, 0.94);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --neon-cyan: #00f5d4;
+      --neon-blue: #3a86ff;
+      --neon-purple: #9b5de5;
+      --neon-pink: #ff2a85;
+      --text-primary: #f8faff;
+      --text-secondary: #9fb0d3;
+      --success: #00f59b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 70% 50% at 12% 8%, rgba(0, 245, 212, 0.15), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(155, 93, 229, 0.18), transparent 60%),
+        radial-gradient(ellipse 75% 60% at 50% 100%, rgba(255, 42, 133, 0.12), transparent 65%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(20px);
+      background: rgba(6, 9, 18, 0.78);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.2);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+      padding: 16px 24px;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue), var(--neon-purple));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #050811;
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff 10%, var(--neon-cyan) 65%, #c79bff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 44px 13px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-box input:focus {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.06);
+      box-shadow: 0 0 0 4px rgba(0, 245, 212, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--neon-cyan);
+      font-size: 1.05rem;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 30px 24px 70px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      width: fit-content;
+    }
+
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(0, 245, 212, 0.3);
+    }
+
+    .tab-btn.active {
+      color: #050811;
+      background: linear-gradient(135deg, var(--neon-cyan), #64ffda);
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 245, 212, 0.65);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(0, 245, 212, 0.2);
+    }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #0b1020;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(155, 93, 229, 0.22);
+      color: #e6d4ff;
+      border: 1px solid rgba(155, 93, 229, 0.45);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 68px 24px;
+      border: 1px dashed rgba(0, 245, 212, 0.25);
+      border-radius: 24px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+    }
+
+    /* Full-Screen Detail Modal */
+    .fullscreen-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 6, 13, 0.95);
+      backdrop-filter: blur(22px);
+      display: none;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .fullscreen-modal.open {
+      display: block;
+    }
+
+    .modal-shell {
+      max-width: 1000px;
+      margin: 14px auto;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(0, 245, 212, 0.32);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .close-btn {
+      padding: 10px 18px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 42, 133, 0.5);
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff99c8;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .detail-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 26px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .detail-img {
+      width: 100%;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      max-height: 380px;
+      object-fit: cover;
+    }
+
+    .detail-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .detail-section {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .detail-section h3 {
+      font-size: 1rem;
+      color: var(--neon-cyan);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .detail-section p {
+      color: var(--text-primary);
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 15px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: all 0.22s ease;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+      color: #050811;
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.35);
+    }
+
+    .btn-download:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-telegram {
+      background: rgba(34, 158, 217, 0.16);
+      color: #72cefa;
+      border: 1px solid rgba(34, 158, 217, 0.45);
+    }
+
+    .btn-youtube {
+      background: rgba(255, 0, 64, 0.16);
+      color: #ff85a2;
+      border: 1px solid rgba(255, 0, 64, 0.45);
+    }
+
+    .status-note {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">PS2</div>
+        <div>
+          <h1>Muhanak PS2 Hub</h1>
+          <span>منصة الأدوات والتطبيقات وألعاب PlayStation 2 المعدلة</span>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="ابحث عن أداة، تطبيق، أو لعبة معدلة..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" id="tabsBar">
+      <button class="tab-btn active" data-tab="ALL">الكل</button>
+      <button class="tab-btn" data-tab="Tools">Tools</button>
+      <button class="tab-btn" data-tab="APPS">APPS</button>
+      <button class="tab-btn" data-tab="GAMES">GAMES</button>
+    </nav>
+
+    <section class="grid" id="postsGrid"></section>
+  </main>
+
+  <!-- Full-Screen Post Modal -->
+  <div class="fullscreen-modal" id="detailModal" aria-hidden="true">
+    <div class="modal-shell">
+      <div class="modal-top">
+        <span class="card-tag" id="modalCategory">Tools</span>
+        <button class="close-btn" id="closeModalBtn">✕ إغلاق</button>
+      </div>
+
+      <div class="detail-hero">
+        <img id="modalImage" class="detail-img" src="" alt="" />
+        <div>
+          <h2 id="modalTitle" class="detail-title"></h2>
+          <div class="detail-section">
+            <h3>نبذة كاملة</h3>
+            <p id="modalFullDesc"></p>
+          </div>
+          <div class="detail-section">
+            <h3>طريقة العمل</h3>
+            <p id="modalMethod"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button id="downloadBtn" class="btn btn-download">⬇️ تحميل الملف</button>
+        <a id="telegramBtn" class="btn btn-telegram" href="https://t.me/muhanak_ps2" target="_blank" rel="noopener">✈️ قناة التليجرام</a>
+        <a id="youtubeBtn" class="btn btn-youtube" href="https://www.youtube.com/@muhanak_ps2" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
+      </div>
+      <div id="downloadStatus" class="status-note"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "muhanak_ps2_posts_v1";
+    const CHANNEL_NAME = "muhanak_ps2_sync_channel";
+
+    const DEFAULT_POSTS = [
+      {
+        id: "seed-1",
+        tab: "Tools",
+        title: "PS2 ISO Splitter & OPL Pack",
+        shortDesc: "أداة سريعة لتقسيم ملفات ISO الكبيرة وتجهيزها للعمل عبر OPL بدون مشاكل",
+        fullDesc: "أداة متكاملة لتقسيم ملفات ألعاب PlayStation 2 بصيغة ISO إلى أجزاء متوافقة مع أنظمة التخزين عبر USB أو الشبكة، مع توليد ملف ul.cfg تلقائياً وتنظيم المجلدات بدقة.",
+        method: "تشغيل الأداة واختيار ملف ISO ثم تحديد مسار الحفظ والضغط على بدء التقسيم",
+        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80",
+        fileName: "PS2_ISO_Splitter_v2.zip",
+        fileUrl: "#",
+        telegramUrl: "https://t.me/muhanak_ps2",
+        youtubeUrl: "https://www.youtube.com/@muhanak_ps2"
+      },
+      {
+        id: "seed-2",
+        tab: "APPS",
+        title: "OPL ART & Theme Manager",
+        shortDesc: "تطبيق لإدارة أغلفة الألعاب وثيمات واجهة OPL بسهولة وسرعة",
+        fullDesc: "تطبيق مخصص لتنظيم صور الأغلفة والخلفيات وتخصيص ثيمات واجهة OPL بشكل مرتب، مما يمنح مكتبة ألعابك مظهراً احترافياً متناسقاً.",
+        method: "ربط مجلد ART أو اختيار الثيم المطلوب وتطبيق التعديلات بنقرة واحدة",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+        fileName: "OPL_ART_Theme_Manager.apk",
+        fileUrl: "#",
+        telegramUrl: "https://t.me/muhanak_ps2",
+        youtubeUrl: "https://www.youtube.com/@muhanak_ps2"
+      },
+      {
+        id: "seed-3",
+        tab: "GAMES",
+        title: "GTA San Andreas PS2 Custom Edition",
+        shortDesc: "نسخة معدلة من سان أندرياس بلمسات جديدة وإضافات محسّنة",
+        fullDesc: "نسخة معدلة بعناية للعبة Grand Theft Auto: San Andreas على PlayStation 2 تتضمن تعديلات بصرية وصوتية وإضافات ممتعة مع الحفاظ على استقرار التشغيل.",
+        method: "نسخ ملف اللعبة إلى الفلاش أو الهارد وتشغيله عبر OPL مع تفعيل الأوضاع المناسبة",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+        fileName: "GTA_SA_PS2_Custom.iso",
+        fileUrl: "#",
+        telegramUrl: "https://t.me/muhanak_ps2",
+        youtubeUrl: "https://www.youtube.com/@muhanak_ps2"
+      }
+    ];
+
+    let activeTab = "ALL";
+    let searchQuery = "";
+    let countdownTimer = null;
+    let currentSelectedPost = null;
+
+    function loadPosts() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
+        return [...DEFAULT_POSTS];
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_POSTS];
+      } catch {
+        return [...DEFAULT_POSTS];
+      }
+    }
+
+    function formatThreeDots(text) {
+      const clean = (text || "").trim().replace(/\.+$/, "");
+      return clean ? `${clean}...` : "...";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPosts() {
+      const posts = loadPosts();
+      const grid = document.getElementById("postsGrid");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = posts.filter((post) => {
+        const matchesTab = activeTab === "ALL" || post.tab === activeTab;
+        const matchesSearch =
+          !q ||
+          (post.title && post.title.toLowerCase().includes(q)) ||
+          (post.shortDesc && post.shortDesc.toLowerCase().includes(q)) ||
+          (post.fullDesc && post.fullDesc.toLowerCase().includes(q)) ||
+          (post.tab && post.tab.toLowerCase().includes(q));
+        return matchesTab && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">لا توجد منشورات مطابقة في هذا التبويب حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (post) => `
+          <article class="card" onclick="openPostModal('${escapeHtml(post.id)}')">
+            <img class="card-thumb" src="${escapeHtml(post.image || DEFAULT_POSTS[0].image)}" alt="${escapeHtml(post.title)}" onerror="this.src='${DEFAULT_POSTS[0].image}'" />
+            <div class="card-body">
+              <span class="card-tag">${escapeHtml(post.tab)}</span>
+              <h2 class="card-title">${escapeHtml(post.title)}</h2>
+              <p class="card-excerpt">${escapeHtml(formatThreeDots(post.shortDesc))}</p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function openPostModal(postId) {
+      const posts = loadPosts();
+      const post = posts.find((p) => p.id === postId);
+      if (!post) return;
+
+      currentSelectedPost = post;
+      clearInterval(countdownTimer);
+
+      document.getElementById("modalCategory").textContent = post.tab;
+      document.getElementById("modalImage").src = post.image || DEFAULT_POSTS[0].image;
+      document.getElementById("modalImage").alt = post.title;
+      document.getElementById("modalTitle").textContent = post.title;
+      document.getElementById("modalFullDesc").textContent = post.fullDesc || post.shortDesc || "";
+      document.getElementById("modalMethod").textContent = post.method || "غير محدد";
+      document.getElementById("telegramBtn").href = post.telegramUrl || "https://t.me/muhanak_ps2";
+      document.getElementById("youtubeBtn").href = post.youtubeUrl || "https://www.youtube.com/@muhanak_ps2";
+
+      const downloadBtn = document.getElementById("downloadBtn");
+      const statusEl = document.getElementById("downloadStatus");
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = "⬇️ تحميل الملف";
+      statusEl.textContent = "";
+
+      document.getElementById("detailModal").classList.add("open");
+      document.getElementById("detailModal").setAttribute("aria-hidden", "false");
+    }
+
+    function closePostModal() {
+      clearInterval(countdownTimer);
+      document.getElementById("detailModal").classList.remove("open");
+      document.getElementById("detailModal").setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closePostModal);
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (!currentSelectedPost) return;
+      const btn = document.getElementById("downloadBtn");
+      const statusEl = document.getElementById("downloadStatus");
+      let seconds = 5;
+
+      btn.disabled = true;
+      btn.textContent = `⏳ يرجى الانتظار (${seconds} ثوانٍ)...`;
+      statusEl.textContent = "جاري تجهيز رابط التحميل...";
+
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        seconds--;
+        if (seconds > 0) {
+          btn.textContent = `⏳ يرجى الانتظار (${seconds} ثوانٍ)...`;
+        } else {
+          clearInterval(countdownTimer);
+          btn.disabled = false;
+          btn.textContent = "⬇️ تحميل الملف الآن";
+          statusEl.textContent = `تم تجهيز الملف: ${currentSelectedPost.fileName || "file.zip"}`;
+
+          const targetUrl = currentSelectedPost.fileUrl && currentSelectedPost.fileUrl !== "#"
+            ? currentSelectedPost.fileUrl
+            : null;
+
+          if (targetUrl) {
+            const a = document.createElement("a");
+            a.href = targetUrl;
+            a.download = currentSelectedPost.fileName || "";
+            a.target = "_blank";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          } else {
+            const blob = new Blob(
+              [`الملف: ${currentSelectedPost.fileName || "package.txt"}\nالمصدر: Muhanak PS2\n`],
+              { type: "text/plain;charset=utf-8" }
+            );
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = currentSelectedPost.fileName || "muhanak_ps2_info.txt";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+          }
+        }
+      }, 1000);
+    });
+
+    document.getElementById("tabsBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderPosts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPosts();
+    });
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) renderPosts();
+    });
+
+    if ("BroadcastChannel" in window) {
+      const bc = new BroadcastChannel(CHANNEL_NAME);
+      bc.onmessage = () => renderPosts();
+    }
+
+    renderPosts();
+  </script>
+</body>
+</html>

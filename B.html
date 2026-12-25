@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محطة النشر | Muhanak PS2 Studio</title>
+  <style>
+    :root {
+      --bg-dark: #070911;
+      --bg-card: rgba(16, 22, 38, 0.85);
+      --bg-glass: rgba(255, 255, 255, 0.04);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --neon-cyan: #00f5d4;
+      --neon-purple: #9b5de5;
+      --neon-pink: #f15bb5;
+      --neon-amber: #ffbe0b;
+      --text-main: #f3f6fc;
+      --text-muted: #9aa6c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(155, 93, 229, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 20%, rgba(0, 245, 212, 0.12), transparent 38%),
+        var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 9, 17, 0.82);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 16px 24px;
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      color: var(--neon-cyan);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .open-site-a {
+      padding: 10px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      color: #060913;
+      background: linear-gradient(135deg, var(--neon-cyan), #64dfdf);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 26px auto 0;
+      padding: 0 24px;
+    }
+
+    /* Publish buttons per tab */
+    .publish-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .zone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .zone-card h2 {
+      font-size: 1.15rem;
+      color: #fff;
+    }
+
+    .zone-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .publish-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      color: #060913;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .publish-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .manage-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .manage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .manage-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0d1220;
+    }
+
+    .manage-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--neon-cyan);
+    }
+
+    .manage-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .manage-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .manage-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .edit-btn, .del-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .edit-btn {
+      background: rgba(255, 190, 11, 0.18);
+      color: var(--neon-amber);
+      border: 1px solid rgba(255, 190, 11, 0.4);
+    }
+
+    .del-btn {
+      background: rgba(241, 91, 181, 0.16);
+      color: #ff9ed8;
+      border: 1px solid rgba(241, 91, 181, 0.4);
+    }
+
+    /* Drawer / Modal for Publish & Edit */
+    .editor-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 7, 14, 0.85);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .editor-backdrop.open {
+      display: flex;
+    }
+
+    .editor-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #0d1324;
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .close-x {
+      background: transparent;
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--neon-cyan);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-glass);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .form-group textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .preview-mini {
+      margin-top: 8px;
+      width: 140px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-glass);
+      display: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #050811;
+      background: linear-gradient(135deg, var(--neon-cyan), #38bdf8);
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 120;
+      background: #0f2926;
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>محطة نشر المطور (موقع B)</h1>
+        <p>إضافة وتعديل المنشورات وإرسالها فوراً إلى موقع A</p>
+      </div>
+      <a class="open-site-a" href="index.html" target="_blank">فتح موقع A (واجهة الزوار) ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Publish Button in Each Tab -->
+    <section class="publish-zones">
+      <div class="zone-card">
+        <div>
+          <h2>تبويب Tools</h2>
+          <span>نشر أداة جديدة مباشرة في قسم الأدوات</span>
+        </div>
+        <button class="publish-btn" onclick="openPublishModal('Tools')">＋ نشر في Tools</button>
+      </div>
+
+      <div class="zone-card">
+        <div>
+          <h2>تبويب APPS</h2>
+          <span>نشر تطبيق جديد مباشرة في قسم التطبيقات</span>
+        </div>
+        <button class="publish-btn" onclick="openPublishModal('APPS')">＋ نشر في APPS</button>
+      </div>
+
+      <div class="zone-card">
+        <div>
+          <h2>تبويب GAMES</h2>
+          <span>نشر لعبة معدلة مباشرة في قسم الألعاب</span>
+        </div>
+        <button class="publish-btn" onclick="openPublishModal('GAMES')">＋ نشر في GAMES</button>
+      </div>
+    </section>
+
+    <h2 style="margin-bottom: 16px; font-size: 1.15rem;">المنشورات الحالية وإدارتها</h2>
+    <section class="manage-list" id="manageList"></section>
+  </main>
+
+  <!-- Publish / Edit Modal -->
+  <div class="editor-backdrop" id="editorModal">
+    <div class="editor-panel">
+      <div class="editor-header">
+        <h2 id="editorTitle">نشر منشور جديد</h2>
+        <button class="close-x" id="closeEditorBtn">✕</button>
+      </div>
+
+      <form id="postForm">
+        <input type="hidden" id="editPostId" />
+
+        <div class="form-group">
+          <label for="postFile">1. تحديد الملف</label>
+          <input type="file" id="postFile" />
+          <small id="currentFileLabel" style="color: var(--text-muted); display: block; margin-top: 6px;"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="postTab">2. مكان النشر (التبويب)</label>
+          <select id="postTab" required>
+            <option value="Tools">Tools</option>
+            <option value="APPS">APPS</option>
+            <option value="GAMES">GAMES</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="postImageFile">3. صورة الملف (رفع صورة أو رابط)</label>
+          <input type="file" id="postImageFile" accept="image/*" />
+          <input type="url" id="postImageUrl" placeholder="أو ضع رابط صورة مباشر (اختياري)" style="margin-top: 8px;" />
+          <img id="imagePreview" class="preview-mini" alt="معاينة الصورة" />
+        </div>
+
+        <div class="form-group">
+          <label for="postName">4. اسم المنشور / الملف</label>
+          <input type="text" id="postName" required placeholder="مثال: PS2 ISO Converter" />
+        </div>
+
+        <div class="form-group">
+          <label for="postShortDesc">5. نبذة مختصرة (تظهر في بطاقة التبويب مع ...)</label>
+          <input type="text" id="postShortDesc" required placeholder="مثال: أداة لتحويل وتنظيم ملفات الألعاب بسهولة" />
+        </div>
+
+        <div class="form-group">
+          <label for="postFullDesc">6. النبذة الكاملة (تظهر عند فتح المنشور بكامل الشاشة)</label>
+          <textarea id="postFullDesc" required placeholder="اكتب التفاصيل الكاملة للمنشور ومميزاته..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="postMethodPreset">7. طريقة العمل (اختيارية)</label>
+          <select id="postMethodPreset">
+            <option value="">-- اختر طريقة عمل جاهزة (اختياري) --</option>
+            <option value="تشغيل الأداة واختيار الملف ثم تحديد مسار الحفظ والبدء">تشغيل الأداة واختيار الملف ثم تحديد مسار الحفظ والبدء</option>
+            <option value="نسخ الملف إلى وحدة التخزين وتشغيله عبر OPL">نسخ الملف إلى وحدة التخزين وتشغيله عبر OPL</option>
+            <option value="تثبيت التطبيق وفتح الواجهة ثم اختيار الإعداد المطلوب">تثبيت التطبيق وفتح الواجهة ثم اختيار الإعداد المطلوب</option>
+            <option value="فك الضغط واتباع الخطوات المرفقة داخل الحزمة">فك الضغط واتباع الخطوات المرفقة داخل الحزمة</option>
+          </select>
+          <textarea id="postMethodCustom" placeholder="أو اكتب / عدّل طريقة العمل يدوياً (اختياري)..." style="margin-top: 8px; min-height: 65px;"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitPostBtn">نشر الآن في موقع A</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const STORAGE_KEY = "muhanak_ps2_posts_v1";
+    const CHANNEL_NAME = "muhanak_ps2_sync_channel";
+    const bc = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    let tempImageData = "";
+    let tempFileMeta = { name: "", url: "#" };
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => {
+        el.style.display = "none";
+      }, 2500);
+    }
+
+    function getPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      if (bc) bc.postMessage({ updatedAt: Date.now() });
+      renderManageList();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openPublishModal(defaultTab) {
+      document.getElementById("postForm").reset();
+      document.getElementById("editPostId").value = "";
+      document.getElementById("postTab").value = defaultTab || "Tools";
+      document.getElementById("editorTitle").textContent = `نشر في تبويب ${defaultTab || "Tools"}`;
+      document.getElementById("submitPostBtn").textContent = "نشر الآن في موقع A";
+      document.getElementById("currentFileLabel").textContent = "";
+      document.getElementById("imagePreview").style.display = "none";
+      tempImageData = "";
+      tempFileMeta = { name: "", url: "#" };
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    function openEditModal(postId) {
+      const posts = getPosts();
+      const post = posts.find((p) => p.id === postId);
+      if (!post) return;
+
+      document.getElementById("postForm").reset();
+      document.getElementById("editPostId").value = post.id;
+      document.getElementById("postTab").value = post.tab;
+      document.getElementById("postName").value = post.title;
+      document.getElementById("postShortDesc").value = post.shortDesc;
+      document.getElementById("postFullDesc").value = post.fullDesc;
+      document.getElementById("postImageUrl").value = post.image && post.image.startsWith("http") ? post.image : "";
+      document.getElementById("postMethodCustom").value = post.method || "";
+      document.getElementById("currentFileLabel").textContent = post.fileName
+        ? `الملف الحالي: ${post.fileName}`
+        : "لم يتم إرفاق ملف بعد";
+
+      tempImageData = post.image || "";
+      tempFileMeta = { name: post.fileName || "", url: post.fileUrl || "#" };
+
+      const preview = document.getElementById("imagePreview");
+      if (tempImageData) {
+        preview.src = tempImageData;
+        preview.style.display = "block";
+      } else {
+        preview.style.display = "none";
+      }
+
+      document.getElementById("editorTitle").textContent = "تعديل المنشور";
+      document.getElementById("submitPostBtn").textContent = "حفظ التعديلات وتحديث موقع A";
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    function closeEditorModal() {
+      document.getElementById("editorModal").classList.remove("open");
+    }
+
+    document.getElementById("closeEditorBtn").addEventListener("click", closeEditorModal);
+
+    document.getElementById("postMethodPreset").addEventListener("change", (e) => {
+      if (e.target.value) {
+        document.getElementById("postMethodCustom").value = e.target.value;
+      }
+    });
+
+    document.getElementById("postImageFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        tempImageData = reader.result;
+        const preview = document.getElementById("imagePreview");
+        preview.src = tempImageData;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("postFile").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      tempFileMeta = {
+        name: file.name,
+        url: URL.createObjectURL(file)
+      };
+      document.getElementById("currentFileLabel").textContent = `الملف المحدد: ${file.name}`;
+    });
+
+    document.getElementById("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const editId = document.getElementById("editPostId").value;
+      const tab = document.getElementById("postTab").value;
+      const title = document.getElementById("postName").value.trim();
+      const shortDesc = document.getElementById("postShortDesc").value.trim();
+      const fullDesc = document.getElementById("postFullDesc").value.trim();
+      const imageUrlInput = document.getElementById("postImageUrl").value.trim();
+      const method =
+        document.getElementById("postMethodCustom").value.trim() ||
+        document.getElementById("postMethodPreset").value.trim() ||
+        "غير محدد";
+
+      const finalImage =
+        tempImageData ||
+        imageUrlInput ||
+        "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80";
+
+      const posts = getPosts();
+
+      if (editId) {
+        const idx = posts.findIndex((p) => p.id === editId);
+        if (idx !== -1) {
+          posts[idx] = {
+            ...posts[idx],
+            tab,
+            title,
+            shortDesc,
+            fullDesc,
+            method,
+            image: finalImage,
+            fileName: tempFileMeta.name || posts[idx].fileName || `${title}.zip`,
+            fileUrl: tempFileMeta.url || posts[idx].fileUrl || "#"
+          };
+          savePosts(posts);
+          closeEditorModal();
+          showToast("تم تعديل المنشور وتحديث موقع A فوراً ✅");
+          return;
+        }
+      }
+
+      const newPost = {
+        id: "post-" + Date.now(),
+        tab,
+        title,
+        shortDesc,
+        fullDesc,
+        method,
+        image: finalImage,
+        fileName: tempFileMeta.name || `${title}.zip`,
+        fileUrl: tempFileMeta.url || "#",
+        telegramUrl: "https://t.me/muhanak_ps2",
+        youtubeUrl: "https://www.youtube.com/@muhanak_ps2"
+      };
+
+      posts.unshift(newPost);
+      savePosts(posts);
+      closeEditorModal();
+      showToast(`تم نشر "${title}" في تبويب ${tab} بموقع A ⚡`);
+    });
+
+    function deletePost(postId) {
+      const filtered = getPosts().filter((p) => p.id !== postId);
+      savePosts(filtered);
+      showToast("تم حذف المنشور");
+    }
+
+    function renderManageList() {
+      const posts = getPosts();
+      const list = document.getElementById("manageList");
+
+      if (!posts.length) {
+        list.innerHTML = `<p style="color: var(--text-muted);">لا توجد منشورات بعد. استخدم أزرار النشر بالأعلى.</p>`;
+        return;
+      }
+
+      list.innerHTML = posts
+        .map(
+          (post) => `
+          <article class="manage-card">
+            <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" />
+            <div class="manage-body">
+              <span class="badge">${escapeHtml(post.tab)}</span>
+              <h3 class="manage-title">${escapeHtml(post.title)}</h3>
+              <p class="manage-desc">${escapeHtml(post.shortDesc)}</p>
+              <div class="manage-actions">
+                <button class="edit-btn" onclick="openEditModal('${escapeHtml(post.id)}')">✏️ تعديل</button>
+                <button class="del-btn" onclick="deletePost('${escapeHtml(post.id)}')">🗑️ حذف</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    renderManageList();
+  </script>
+</body>
+</html>
