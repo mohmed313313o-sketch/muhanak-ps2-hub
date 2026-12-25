@@ -6,16 +6,17 @@
   <title>محطة النشر | Muhanak PS2 Studio</title>
   <style>
     :root {
-      --bg-dark: #070911;
-      --bg-card: rgba(16, 22, 38, 0.85);
-      --bg-glass: rgba(255, 255, 255, 0.04);
-      --border-glass: rgba(255, 255, 255, 0.12);
+      --bg-void: #04060d;
+      --bg-surface: rgba(13, 20, 38, 0.88);
+      --bg-elevated: rgba(18, 27, 50, 0.96);
+      --glass-border: rgba(255, 255, 255, 0.12);
       --neon-cyan: #00f5d4;
+      --neon-blue: #3a86ff;
       --neon-purple: #9b5de5;
-      --neon-pink: #f15bb5;
+      --neon-pink: #ff2a85;
       --neon-amber: #ffbe0b;
-      --text-main: #f3f6fc;
-      --text-muted: #9aa6c2;
+      --text-primary: #f8faff;
+      --text-secondary: #9fb0d3;
     }
 
     * {
@@ -27,26 +28,26 @@
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(155, 93, 229, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 20%, rgba(0, 245, 212, 0.12), transparent 38%),
-        var(--bg-dark);
-      color: var(--text-main);
-      padding-bottom: 60px;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 70% 50% at 12% 8%, rgba(155, 93, 229, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(0, 245, 212, 0.14), transparent 60%);
+      color: var(--text-primary);
+      padding-bottom: 72px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 25;
-      backdrop-filter: blur(18px);
-      background: rgba(7, 9, 17, 0.82);
-      border-bottom: 1px solid var(--border-glass);
+      backdrop-filter: blur(22px);
+      background: rgba(5, 8, 17, 0.84);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.22);
       padding: 16px 24px;
     }
 
     .header-inner {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -56,85 +57,125 @@
     }
 
     .brand h1 {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
+      font-weight: 800;
       color: var(--neon-cyan);
     }
 
     .brand p {
       font-size: 0.82rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     .open-site-a {
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 11px 18px;
+      border-radius: 14px;
       text-decoration: none;
-      font-weight: 700;
-      color: #060913;
-      background: linear-gradient(135deg, var(--neon-cyan), #64dfdf);
+      font-weight: 800;
+      color: #050811;
+      background: linear-gradient(135deg, var(--neon-cyan), #64ffda);
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
     }
 
     .container {
-      max-width: 1240px;
-      margin: 26px auto 0;
+      max-width: 1260px;
+      margin: 28px auto 0;
       padding: 0 24px;
     }
 
-    /* Publish buttons per tab */
+    .gh-config-box {
+      background: var(--bg-surface);
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 26px;
+      backdrop-filter: blur(16px);
+    }
+
+    .gh-config-box h2 {
+      font-size: 1.05rem;
+      color: var(--neon-cyan);
+      margin-bottom: 14px;
+    }
+
+    .gh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .gh-grid input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .gh-grid input:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    .gh-hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
     .publish-zones {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin-bottom: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
     }
 
     .zone-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
+      backdrop-filter: blur(16px);
     }
 
     .zone-card h2 {
-      font-size: 1.15rem;
-      color: #fff;
+      font-size: 1.16rem;
+      color: #ffffff;
     }
 
     .zone-card span {
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
     }
 
     .publish-btn {
       padding: 12px 18px;
-      border-radius: 12px;
+      border-radius: 13px;
       border: none;
       font-weight: 800;
       cursor: pointer;
-      color: #060913;
+      color: #050811;
       background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
       box-shadow: 0 0 18px rgba(0, 245, 212, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .publish-btn:hover {
-      transform: translateY(-2px);
     }
 
     .manage-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .manage-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -144,7 +185,7 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      background: #0d1220;
+      background: #0b1020;
     }
 
     .manage-body {
@@ -160,19 +201,19 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
       background: rgba(0, 245, 212, 0.14);
       color: var(--neon-cyan);
     }
 
     .manage-title {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.06rem;
+      font-weight: 800;
     }
 
     .manage-desc {
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.5;
     }
 
@@ -180,37 +221,36 @@
       display: flex;
       gap: 10px;
       margin-top: auto;
-      padding-top: 10px;
+      padding-top: 12px;
     }
 
     .edit-btn, .del-btn {
       flex: 1;
       padding: 10px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: none;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .edit-btn {
-      background: rgba(255, 190, 11, 0.18);
+      background: rgba(255, 190, 11, 0.16);
       color: var(--neon-amber);
       border: 1px solid rgba(255, 190, 11, 0.4);
     }
 
     .del-btn {
-      background: rgba(241, 91, 181, 0.16);
-      color: #ff9ed8;
-      border: 1px solid rgba(241, 91, 181, 0.4);
+      background: rgba(255, 42, 133, 0.16);
+      color: #ff99c8;
+      border: 1px solid rgba(255, 42, 133, 0.4);
     }
 
-    /* Drawer / Modal for Publish & Edit */
     .editor-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(5, 7, 14, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(4, 6, 13, 0.88);
+      backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -224,13 +264,13 @@
 
     .editor-panel {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       max-height: 92vh;
       overflow-y: auto;
-      background: #0d1324;
+      background: var(--bg-elevated);
       border: 1px solid rgba(0, 245, 212, 0.35);
-      border-radius: 22px;
-      padding: 24px;
+      border-radius: 24px;
+      padding: 26px;
     }
 
     .editor-header {
@@ -242,8 +282,8 @@
 
     .close-x {
       background: transparent;
-      border: 1px solid var(--border-glass);
-      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
       border-radius: 10px;
       padding: 6px 12px;
       cursor: pointer;
@@ -267,9 +307,9 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border-glass);
-      background: var(--bg-glass);
-      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
       outline: none;
     }
 
@@ -284,7 +324,7 @@
       height: 85px;
       object-fit: cover;
       border-radius: 10px;
-      border: 1px solid var(--border-glass);
+      border: 1px solid var(--glass-border);
       display: none;
     }
 
@@ -297,8 +337,13 @@
       font-size: 1rem;
       cursor: pointer;
       color: #050811;
-      background: linear-gradient(135deg, var(--neon-cyan), #38bdf8);
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
       margin-top: 8px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .toast {
@@ -306,7 +351,7 @@
       bottom: 22px;
       left: 22px;
       z-index: 120;
-      background: #0f2926;
+      background: #0d2624;
       color: var(--neon-cyan);
       border: 1px solid var(--neon-cyan);
       padding: 12px 18px;
@@ -321,14 +366,26 @@
     <div class="header-inner">
       <div class="brand">
         <h1>محطة نشر المطور (موقع B)</h1>
-        <p>إضافة وتعديل المنشورات وإرسالها فوراً إلى موقع A</p>
+        <p>النشر والتعديل المباشر إلى مستودع mohmed313313o-sketch/muhanak-ps2-hub</p>
       </div>
-      <a class="open-site-a" href="index.html" target="_blank">فتح موقع A (واجهة الزوار) ↗</a>
+      <a class="open-site-a" href="a.html" target="_blank">فتح موقع A (واجهة الزوار) ↗</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- Publish Button in Each Tab -->
+    <section class="gh-config-box">
+      <h2>ربط GitHub للنشر العام (يحفظ للجلسة الحالية فقط)</h2>
+      <div class="gh-grid">
+        <input id="ghOwner" type="text" value="mohmed313313o-sketch" placeholder="اسم المستخدم (Owner)" />
+        <input id="ghRepo" type="text" value="muhanak-ps2-hub" placeholder="اسم المستودع (Repo)" />
+        <input id="ghBranch" type="text" value="main" placeholder="الفرع (Branch)" />
+        <input id="ghToken" type="password" placeholder="GitHub Token (Contents: Read & Write)" />
+      </div>
+      <p class="gh-hint">
+        عند إدخال Token بصلاحية <code>Contents: Read and write</code>، يتم تحديث <code>posts.json</code> تلقائياً، ويمكن أيضاً رفع الصور أو الملفات الصغيرة (أقل من 15MB) مباشرة إلى مجلد <code>uploads/</code> داخل المستودع، بينما يُفضّل وضع رابط مباشر لملفات الألعاب والحزم الضخمة.
+      </p>
+    </section>
+
     <section class="publish-zones">
       <div class="zone-card">
         <div>
@@ -359,7 +416,6 @@
     <section class="manage-list" id="manageList"></section>
   </main>
 
-  <!-- Publish / Edit Modal -->
   <div class="editor-backdrop" id="editorModal">
     <div class="editor-panel">
       <div class="editor-header">
@@ -371,9 +427,10 @@
         <input type="hidden" id="editPostId" />
 
         <div class="form-group">
-          <label for="postFile">1. تحديد الملف</label>
+          <label for="postFile">1. تحديد الملف (رفع صغير أو رابط مباشر)</label>
           <input type="file" id="postFile" />
-          <small id="currentFileLabel" style="color: var(--text-muted); display: block; margin-top: 6px;"></small>
+          <input type="url" id="postFileUrl" placeholder="رابط تحميل مباشر للملف (مُفضّل لملفات الألعاب/الحزم الكبيرة)" style="margin-top: 8px;" />
+          <small id="currentFileLabel" style="color: var(--text-secondary); display: block; margin-top: 6px;"></small>
         </div>
 
         <div class="form-group">
@@ -419,7 +476,7 @@
           <textarea id="postMethodCustom" placeholder="أو اكتب / عدّل طريقة العمل يدوياً (اختياري)..." style="margin-top: 8px; min-height: 65px;"></textarea>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitPostBtn">نشر الآن في موقع A</button>
+        <button type="submit" class="submit-btn" id="submitPostBtn">نشر الآن</button>
       </form>
     </div>
   </div>
@@ -427,10 +484,15 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
-    const STORAGE_KEY = "muhanak_ps2_posts_v1";
+    const LOCAL_CACHE_KEY = "muhanak_ps2_posts_cache_v3";
+    const SESSION_GH_KEY = "muhanak_ps2_gh_session_v1";
     const CHANNEL_NAME = "muhanak_ps2_sync_channel";
+    const MAX_DIRECT_UPLOAD_BYTES = 15 * 1024 * 1024; // 15MB
     const bc = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
 
+    let postsData = [];
+    let selectedImageFile = null;
+    let selectedPostFile = null;
     let tempImageData = "";
     let tempFileMeta = { name: "", url: "#" };
 
@@ -440,22 +502,159 @@
       el.style.display = "block";
       setTimeout(() => {
         el.style.display = "none";
-      }, 2500);
+      }, 3000);
     }
 
-    function getPosts() {
+    function getGhConfig() {
+      return {
+        owner: document.getElementById("ghOwner").value.trim() || "mohmed313313o-sketch",
+        repo: document.getElementById("ghRepo").value.trim() || "muhanak-ps2-hub",
+        branch: document.getElementById("ghBranch").value.trim() || "main",
+        token: document.getElementById("ghToken").value.trim()
+      };
+    }
+
+    function restoreGhSession() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch {
-        return [];
-      }
+        const saved = sessionStorage.getItem(SESSION_GH_KEY);
+        if (!saved) return;
+        const cfg = JSON.parse(saved);
+        if (cfg.owner) document.getElementById("ghOwner").value = cfg.owner;
+        if (cfg.repo) document.getElementById("ghRepo").value = cfg.repo;
+        if (cfg.branch) document.getElementById("ghBranch").value = cfg.branch;
+        if (cfg.token) document.getElementById("ghToken").value = cfg.token;
+      } catch {}
     }
 
-    function savePosts(posts) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    ["ghOwner", "ghRepo", "ghBranch", "ghToken"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        sessionStorage.setItem(SESSION_GH_KEY, JSON.stringify(getGhConfig()));
+      });
+    });
+
+    async function loadInitialPosts() {
+      try {
+        const cached = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (cached) postsData = JSON.parse(cached) || [];
+      } catch {
+        postsData = [];
+      }
+
+      const cfg = getGhConfig();
+      const rawUrl = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/posts.json?t=${Date.now()}`;
+      try {
+        const res = await fetch(rawUrl, { cache: "no-store" });
+        if (res.ok) {
+          const remotePosts = await res.json();
+          if (Array.isArray(remotePosts)) {
+            postsData = remotePosts;
+            localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(postsData));
+          }
+        }
+      } catch {}
+
+      renderManageList();
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          const base64 = res.includes(",") ? res.split(",")[1] : res;
+          resolve(base64);
+        };
+        reader.onerror = () => reject(new Error("تعذر قراءة الملف"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function sanitizeFileName(name) {
+      return String(name || "file")
+        .trim()
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .replace(/_+/g, "_");
+    }
+
+    async function uploadBinaryAssetToGitHub(file, folder) {
+      const cfg = getGhConfig();
+      if (!cfg.token) return null;
+      if (file.size > MAX_DIRECT_UPLOAD_BYTES) {
+        throw new Error(`الملف ${file.name} أكبر من 15MB؛ يُفضّل وضع رابط مباشر بدل الرفع المباشر`);
+      }
+
+      const safeName = `${Date.now()}_${sanitizeFileName(file.name)}`;
+      const repoPath = `uploads/${folder}/${safeName}`;
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${repoPath}`;
+      const base64Content = await fileToBase64(file);
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: `Upload ${repoPath}`,
+          content: base64Content,
+          branch: cfg.branch
+        })
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `فشل رفع ${file.name} إلى GitHub`);
+      }
+
+      return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${repoPath}`;
+    }
+
+    async function pushPostsToGitHub(postsList, commitMessage) {
+      const cfg = getGhConfig();
+      if (!cfg.token) return false;
+
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/posts.json`;
+      let sha = null;
+
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+        headers: { Authorization: `Bearer ${cfg.token}` }
+      });
+
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(postsList, null, 2))));
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: commitMessage,
+          content: encoded,
+          branch: cfg.branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || "تعذر الرفع إلى GitHub");
+      }
+
+      return true;
+    }
+
+    async function persistPosts(newList, commitMsg) {
+      postsData = newList;
+      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(postsData));
       if (bc) bc.postMessage({ updatedAt: Date.now() });
       renderManageList();
+
+      return await pushPostsToGitHub(postsData, commitMsg);
     }
 
     function escapeHtml(str) {
@@ -471,17 +670,18 @@
       document.getElementById("editPostId").value = "";
       document.getElementById("postTab").value = defaultTab || "Tools";
       document.getElementById("editorTitle").textContent = `نشر في تبويب ${defaultTab || "Tools"}`;
-      document.getElementById("submitPostBtn").textContent = "نشر الآن في موقع A";
+      document.getElementById("submitPostBtn").textContent = "نشر الآن";
       document.getElementById("currentFileLabel").textContent = "";
       document.getElementById("imagePreview").style.display = "none";
+      selectedImageFile = null;
+      selectedPostFile = null;
       tempImageData = "";
       tempFileMeta = { name: "", url: "#" };
       document.getElementById("editorModal").classList.add("open");
     }
 
     function openEditModal(postId) {
-      const posts = getPosts();
-      const post = posts.find((p) => p.id === postId);
+      const post = postsData.find((p) => p.id === postId);
       if (!post) return;
 
       document.getElementById("postForm").reset();
@@ -491,11 +691,14 @@
       document.getElementById("postShortDesc").value = post.shortDesc;
       document.getElementById("postFullDesc").value = post.fullDesc;
       document.getElementById("postImageUrl").value = post.image && post.image.startsWith("http") ? post.image : "";
+      document.getElementById("postFileUrl").value = post.fileUrl && post.fileUrl.startsWith("http") ? post.fileUrl : "";
       document.getElementById("postMethodCustom").value = post.method || "";
       document.getElementById("currentFileLabel").textContent = post.fileName
         ? `الملف الحالي: ${post.fileName}`
         : "لم يتم إرفاق ملف بعد";
 
+      selectedImageFile = null;
+      selectedPostFile = null;
       tempImageData = post.image || "";
       tempFileMeta = { name: post.fileName || "", url: post.fileUrl || "#" };
 
@@ -508,7 +711,7 @@
       }
 
       document.getElementById("editorTitle").textContent = "تعديل المنشور";
-      document.getElementById("submitPostBtn").textContent = "حفظ التعديلات وتحديث موقع A";
+      document.getElementById("submitPostBtn").textContent = "حفظ التعديلات";
       document.getElementById("editorModal").classList.add("open");
     }
 
@@ -527,6 +730,7 @@
     document.getElementById("postImageFile").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      selectedImageFile = file;
       const reader = new FileReader();
       reader.onload = () => {
         tempImageData = reader.result;
@@ -540,6 +744,7 @@
     document.getElementById("postFile").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      selectedPostFile = file;
       tempFileMeta = {
         name: file.name,
         url: URL.createObjectURL(file)
@@ -547,84 +752,117 @@
       document.getElementById("currentFileLabel").textContent = `الملف المحدد: ${file.name}`;
     });
 
-    document.getElementById("postForm").addEventListener("submit", (e) => {
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = document.getElementById("submitPostBtn");
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الرفع...";
 
-      const editId = document.getElementById("editPostId").value;
-      const tab = document.getElementById("postTab").value;
-      const title = document.getElementById("postName").value.trim();
-      const shortDesc = document.getElementById("postShortDesc").value.trim();
-      const fullDesc = document.getElementById("postFullDesc").value.trim();
-      const imageUrlInput = document.getElementById("postImageUrl").value.trim();
-      const method =
-        document.getElementById("postMethodCustom").value.trim() ||
-        document.getElementById("postMethodPreset").value.trim() ||
-        "غير محدد";
+      try {
+        const editId = document.getElementById("editPostId").value;
+        const tab = document.getElementById("postTab").value;
+        const title = document.getElementById("postName").value.trim();
+        const shortDesc = document.getElementById("postShortDesc").value.trim();
+        const fullDesc = document.getElementById("postFullDesc").value.trim();
+        const imageUrlInput = document.getElementById("postImageUrl").value.trim();
+        const fileUrlInput = document.getElementById("postFileUrl").value.trim();
+        const method =
+          document.getElementById("postMethodCustom").value.trim() ||
+          document.getElementById("postMethodPreset").value.trim() ||
+          "غير محدد";
 
-      const finalImage =
-        tempImageData ||
-        imageUrlInput ||
-        "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80";
+        let finalImage =
+          imageUrlInput ||
+          (tempImageData && tempImageData.startsWith("http") ? tempImageData : "") ||
+          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80";
 
-      const posts = getPosts();
+        let finalFileUrl = fileUrlInput || (tempFileMeta.url && tempFileMeta.url.startsWith("http") ? tempFileMeta.url : "#");
+        const finalFileName = tempFileMeta.name || `${sanitizeFileName(title) || "package"}.zip`;
 
-      if (editId) {
-        const idx = posts.findIndex((p) => p.id === editId);
-        if (idx !== -1) {
-          posts[idx] = {
-            ...posts[idx],
+        const cfg = getGhConfig();
+        if (cfg.token) {
+          if (selectedImageFile) {
+            const uploadedImgUrl = await uploadBinaryAssetToGitHub(selectedImageFile, "images");
+            if (uploadedImgUrl) finalImage = uploadedImgUrl;
+          }
+          if (selectedPostFile && !fileUrlInput) {
+            const uploadedFileUrl = await uploadBinaryAssetToGitHub(selectedPostFile, "files");
+            if (uploadedFileUrl) finalFileUrl = uploadedFileUrl;
+          }
+        } else if (tempImageData) {
+          finalImage = imageUrlInput || tempImageData;
+          finalFileUrl = fileUrlInput || tempFileMeta.url || "#";
+        }
+
+        let updatedList = [...postsData];
+        let commitMsg = `Publish ${title} (${tab})`;
+
+        if (editId) {
+          const idx = updatedList.findIndex((p) => p.id === editId);
+          if (idx !== -1) {
+            updatedList[idx] = {
+              ...updatedList[idx],
+              tab,
+              title,
+              shortDesc,
+              fullDesc,
+              method,
+              image: finalImage,
+              fileName: finalFileName,
+              fileUrl: finalFileUrl
+            };
+            commitMsg = `Update ${title} (${tab})`;
+          }
+        } else {
+          updatedList.unshift({
+            id: "post-" + Date.now(),
             tab,
             title,
             shortDesc,
             fullDesc,
             method,
             image: finalImage,
-            fileName: tempFileMeta.name || posts[idx].fileName || `${title}.zip`,
-            fileUrl: tempFileMeta.url || posts[idx].fileUrl || "#"
-          };
-          savePosts(posts);
-          closeEditorModal();
-          showToast("تم تعديل المنشور وتحديث موقع A فوراً ✅");
-          return;
+            fileName: finalFileName,
+            fileUrl: finalFileUrl,
+            telegramUrl: "https://t.me/muhanak_ps2",
+            youtubeUrl: "https://www.youtube.com/@muhanak_ps2"
+          });
         }
+
+        const remoteOk = await persistPosts(updatedList, commitMsg);
+        closeEditorModal();
+        showToast(
+          remoteOk
+            ? "تم الحفظ والرفع إلى GitHub بنجاح ✅"
+            : "تم الحفظ محلياً (أدخل GitHub Token للرفع إلى المستودع)"
+        );
+      } catch (err) {
+        showToast("خطأ: " + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
       }
-
-      const newPost = {
-        id: "post-" + Date.now(),
-        tab,
-        title,
-        shortDesc,
-        fullDesc,
-        method,
-        image: finalImage,
-        fileName: tempFileMeta.name || `${title}.zip`,
-        fileUrl: tempFileMeta.url || "#",
-        telegramUrl: "https://t.me/muhanak_ps2",
-        youtubeUrl: "https://www.youtube.com/@muhanak_ps2"
-      };
-
-      posts.unshift(newPost);
-      savePosts(posts);
-      closeEditorModal();
-      showToast(`تم نشر "${title}" في تبويب ${tab} بموقع A ⚡`);
     });
 
-    function deletePost(postId) {
-      const filtered = getPosts().filter((p) => p.id !== postId);
-      savePosts(filtered);
-      showToast("تم حذف المنشور");
+    async function deletePost(postId) {
+      try {
+        const filtered = postsData.filter((p) => p.id !== postId);
+        const remoteOk = await persistPosts(filtered, `Delete post ${postId}`);
+        showToast(remoteOk ? "تم الحذف وتحديث GitHub ✅" : "تم الحذف محلياً");
+      } catch (err) {
+        showToast("خطأ أثناء الحذف: " + err.message);
+      }
     }
 
     function renderManageList() {
-      const posts = getPosts();
       const list = document.getElementById("manageList");
-
-      if (!posts.length) {
-        list.innerHTML = `<p style="color: var(--text-muted);">لا توجد منشورات بعد. استخدم أزرار النشر بالأعلى.</p>`;
+      if (!postsData.length) {
+        list.innerHTML = `<p style="color: var(--text-secondary);">لا توجد منشورات بعد. استخدم أزرار النشر بالأعلى.</p>`;
         return;
       }
 
-      list.innerHTML = posts
+      list.innerHTML = postsData
         .map(
           (post) => `
           <article class="manage-card">
@@ -644,7 +882,8 @@
         .join("");
     }
 
-    renderManageList();
+    restoreGhSession();
+    loadInitialPosts();
   </script>
 </body>
 </html>
