@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg-void: #04060d;
-      --bg-surface: rgba(13, 20, 38, 0.88);
-      --bg-elevated: rgba(18, 27, 50, 0.96);
+      --bg-surface: rgba(13, 20, 38, 0.9);
+      --bg-elevated: rgba(18, 27, 50, 0.98);
       --glass-border: rgba(255, 255, 255, 0.12);
       --neon-cyan: #00f5d4;
       --neon-blue: #3a86ff;
@@ -30,8 +30,8 @@
       min-height: 100vh;
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(ellipse 70% 50% at 12% 8%, rgba(155, 93, 229, 0.16), transparent 60%),
-        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(0, 245, 212, 0.14), transparent 60%);
+        radial-gradient(ellipse 70% 50% at 12% 8%, rgba(155, 93, 229, 0.18), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(0, 245, 212, 0.15), transparent 60%);
       color: var(--text-primary);
       padding-bottom: 72px;
     }
@@ -41,8 +41,8 @@
       top: 0;
       z-index: 25;
       backdrop-filter: blur(22px);
-      background: rgba(5, 8, 17, 0.84);
-      border-bottom: 1px solid rgba(0, 245, 212, 0.22);
+      background: rgba(5, 8, 17, 0.86);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.24);
       padding: 16px 24px;
     }
 
@@ -57,7 +57,7 @@
     }
 
     .brand h1 {
-      font-size: 1.28rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--neon-cyan);
     }
@@ -75,7 +75,7 @@
       font-weight: 800;
       color: #050811;
       background: linear-gradient(135deg, var(--neon-cyan), #64ffda);
-      box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.32);
     }
 
     .container {
@@ -121,9 +121,9 @@
 
     .gh-hint {
       margin-top: 10px;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .publish-zones {
@@ -328,6 +328,43 @@
       display: none;
     }
 
+    .upload-progress-box {
+      display: none;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .upload-progress-box.active {
+      display: block;
+    }
+
+    .upload-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .upload-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .upload-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      transition: width 0.2s ease;
+    }
+
     .submit-btn {
       width: 100%;
       padding: 14px;
@@ -338,7 +375,7 @@
       cursor: pointer;
       color: #050811;
       background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .submit-btn:disabled {
@@ -358,6 +395,7 @@
       border-radius: 12px;
       font-weight: 700;
       display: none;
+      max-width: 420px;
     }
   </style>
 </head>
@@ -382,7 +420,7 @@
         <input id="ghToken" type="password" placeholder="GitHub Token (Contents: Read & Write)" />
       </div>
       <p class="gh-hint">
-        عند إدخال Token بصلاحية <code>Contents: Read and write</code>، يتم تحديث <code>posts.json</code> تلقائياً، ويمكن أيضاً رفع الصور أو الملفات الصغيرة (أقل من 15MB) مباشرة إلى مجلد <code>uploads/</code> داخل المستودع، بينما يُفضّل وضع رابط مباشر لملفات الألعاب والحزم الضخمة.
+        الرفع أوتوماتيكي بالكامل: الملفات والصور <strong>أقل من 15MB</strong> تُرفع تلقائياً إلى <code>uploads/</code> داخل المستودع، والملفات <strong>أكبر من 15MB (حتى 2GB)</strong> تُرفع تلقائياً إلى <strong>GitHub Releases</strong> تحت إصدار <code>hub-files</code> ويُحفظ رابطها المباشر في <code>posts.json</code> تلقائياً.
       </p>
     </section>
 
@@ -427,9 +465,9 @@
         <input type="hidden" id="editPostId" />
 
         <div class="form-group">
-          <label for="postFile">1. تحديد الملف (رفع صغير أو رابط مباشر)</label>
+          <label for="postFile">1. اختيار الملف (أوتوماتيكي لأي حجم أو رابط مباشر)</label>
           <input type="file" id="postFile" />
-          <input type="url" id="postFileUrl" placeholder="رابط تحميل مباشر للملف (مُفضّل لملفات الألعاب/الحزم الكبيرة)" style="margin-top: 8px;" />
+          <input type="url" id="postFileUrl" placeholder="أو ضع رابط تحميل مباشر للملف (اختياري)" style="margin-top: 8px;" />
           <small id="currentFileLabel" style="color: var(--text-secondary); display: block; margin-top: 6px;"></small>
         </div>
 
@@ -476,6 +514,16 @@
           <textarea id="postMethodCustom" placeholder="أو اكتب / عدّل طريقة العمل يدوياً (اختياري)..." style="margin-top: 8px; min-height: 65px;"></textarea>
         </div>
 
+        <div class="upload-progress-box" id="uploadProgressBox">
+          <div class="upload-progress-label">
+            <span id="uploadProgressText">جاري الرفع...</span>
+            <span id="uploadProgressPercent">0%</span>
+          </div>
+          <div class="upload-track">
+            <div class="upload-fill" id="uploadProgressFill"></div>
+          </div>
+        </div>
+
         <button type="submit" class="submit-btn" id="submitPostBtn">نشر الآن</button>
       </form>
     </div>
@@ -487,7 +535,8 @@
     const LOCAL_CACHE_KEY = "muhanak_ps2_posts_cache_v3";
     const SESSION_GH_KEY = "muhanak_ps2_gh_session_v1";
     const CHANNEL_NAME = "muhanak_ps2_sync_channel";
-    const MAX_DIRECT_UPLOAD_BYTES = 15 * 1024 * 1024; // 15MB
+    const MAX_REPO_UPLOAD_BYTES = 15 * 1024 * 1024; // 15MB
+    const RELEASE_TAG = "hub-files";
     const bc = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
 
     let postsData = [];
@@ -502,7 +551,26 @@
       el.style.display = "block";
       setTimeout(() => {
         el.style.display = "none";
-      }, 3000);
+      }, 3500);
+    }
+
+    function setUploadProgress(visible, label, percent) {
+      const box = document.getElementById("uploadProgressBox");
+      const textEl = document.getElementById("uploadProgressText");
+      const pctEl = document.getElementById("uploadProgressPercent");
+      const fillEl = document.getElementById("uploadProgressFill");
+
+      if (!visible) {
+        box.classList.remove("active");
+        fillEl.style.width = "0%";
+        pctEl.textContent = "0%";
+        return;
+      }
+      box.classList.add("active");
+      textEl.textContent = label || "جاري الرفع...";
+      const safePct = Math.max(0, Math.min(100, Math.round(percent)));
+      pctEl.textContent = `${safePct}%`;
+      fillEl.style.width = `${safePct}%`;
     }
 
     function getGhConfig() {
@@ -576,43 +644,119 @@
         .replace(/_+/g, "_");
     }
 
-    async function uploadBinaryAssetToGitHub(file, folder) {
-      const cfg = getGhConfig();
-      if (!cfg.token) return null;
-      if (file.size > MAX_DIRECT_UPLOAD_BYTES) {
-        throw new Error(`الملف ${file.name} أكبر من 15MB؛ يُفضّل وضع رابط مباشر بدل الرفع المباشر`);
-      }
+    async function getOrCreateHubRelease(cfg) {
+      const headers = {
+        Authorization: `Bearer ${cfg.token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
 
-      const safeName = `${Date.now()}_${sanitizeFileName(file.name)}`;
-      const repoPath = `uploads/${folder}/${safeName}`;
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${repoPath}`;
-      const base64Content = await fileToBase64(file);
+      let res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/releases/tags/${RELEASE_TAG}`, { headers });
+      if (res.ok) return await res.json();
 
-      const putRes = await fetch(apiUrl, {
-        method: "PUT",
-        headers: {
-          Authorization: `Bearer ${cfg.token}`,
-          "Content-Type": "application/json"
-        },
+      res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/releases`, {
+        method: "POST",
+        headers,
         body: JSON.stringify({
-          message: `Upload ${repoPath}`,
-          content: base64Content,
-          branch: cfg.branch
+          tag_name: RELEASE_TAG,
+          target_commitish: cfg.branch,
+          name: "Muhanak PS2 Hub Files",
+          body: "مستودع تلقائي للملفات الكبيرة الخاصة بالموقع",
+          draft: false,
+          prerelease: false
         })
       });
 
-      if (!putRes.ok) {
-        const err = await putRes.json().catch(() => ({}));
-        throw new Error(err.message || `فشل رفع ${file.name} إلى GitHub`);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || "تعذر إنشاء Release تلقائياً");
+      }
+      return await res.json();
+    }
+
+    function uploadLargeFileToReleaseWithProgress(uploadUrl, token, file) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", uploadUrl, true);
+        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+        xhr.setRequestHeader("Content-Type", file.type || "application/octet-stream");
+
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable) {
+            const pct = (event.loaded / event.total) * 85;
+            setUploadProgress(true, `جاري رفع الملف الكبير إلى Releases (${file.name})...`, pct);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const json = JSON.parse(xhr.responseText);
+              resolve(json.browser_download_url);
+            } catch {
+              reject(new Error("تعذر قراءة استجابة رفع الملف الكبير"));
+            }
+          } else {
+            let msg = `فشل رفع الملف الكبير (HTTP ${xhr.status})`;
+            try {
+              const errJson = JSON.parse(xhr.responseText);
+              if (errJson.message) msg = errJson.message;
+            } catch {}
+            reject(new Error(msg));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error("حدث خطأ في الشبكة أثناء رفع الملف الكبير"));
+        xhr.send(file);
+      });
+    }
+
+    async function uploadBinaryAssetToGitHub(file, folder) {
+      const cfg = getGhConfig();
+      if (!cfg.token) return null;
+
+      const safeName = `${Date.now()}_${sanitizeFileName(file.name)}`;
+
+      if (file.size <= MAX_REPO_UPLOAD_BYTES) {
+        setUploadProgress(true, `جاري رفع ${file.name} إلى المستودع...`, 35);
+        const repoPath = `uploads/${folder}/${safeName}`;
+        const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${repoPath}`;
+        const base64Content = await fileToBase64(file);
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Upload ${repoPath}`,
+            content: base64Content,
+            branch: cfg.branch
+          })
+        });
+
+        if (!putRes.ok) {
+          const err = await putRes.json().catch(() => ({}));
+          throw new Error(err.message || `فشل رفع ${file.name} إلى المستودع`);
+        }
+
+        setUploadProgress(true, `تم رفع ${file.name} إلى المستودع`, 75);
+        return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${repoPath}`;
       }
 
-      return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${repoPath}`;
+      setUploadProgress(true, "جاري تجهيز GitHub Releases للملف الكبير...", 10);
+      const release = await getOrCreateHubRelease(cfg);
+      const uploadUrlBase = release.upload_url.replace("{?name,label}", "");
+      const uploadUrl = `${uploadUrlBase}?name=${encodeURIComponent(safeName)}`;
+      return await uploadLargeFileToReleaseWithProgress(uploadUrl, cfg.token, file);
     }
 
     async function pushPostsToGitHub(postsList, commitMessage) {
       const cfg = getGhConfig();
       if (!cfg.token) return false;
 
+      setUploadProgress(true, "جاري تحديث ملف posts.json في GitHub...", 90);
       const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/posts.json`;
       let sha = null;
 
@@ -645,6 +789,7 @@
         throw new Error(err.message || "تعذر الرفع إلى GitHub");
       }
 
+      setUploadProgress(true, "اكتمل النشر بنجاح", 100);
       return true;
     }
 
@@ -673,6 +818,7 @@
       document.getElementById("submitPostBtn").textContent = "نشر الآن";
       document.getElementById("currentFileLabel").textContent = "";
       document.getElementById("imagePreview").style.display = "none";
+      setUploadProgress(false);
       selectedImageFile = null;
       selectedPostFile = null;
       tempImageData = "";
@@ -701,6 +847,7 @@
       selectedPostFile = null;
       tempImageData = post.image || "";
       tempFileMeta = { name: post.fileName || "", url: post.fileUrl || "#" };
+      setUploadProgress(false);
 
       const preview = document.getElementById("imagePreview");
       if (tempImageData) {
@@ -716,6 +863,7 @@
     }
 
     function closeEditorModal() {
+      setUploadProgress(false);
       document.getElementById("editorModal").classList.remove("open");
     }
 
@@ -745,11 +893,13 @@
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       selectedPostFile = file;
+      const sizeMB = (file.size / (1024 * 1024)).toFixed(1);
+      const modeText = file.size > MAX_REPO_UPLOAD_BYTES ? "أوتوماتيكي عبر GitHub Releases" : "أوتوماتيكي داخل المستودع";
       tempFileMeta = {
         name: file.name,
         url: URL.createObjectURL(file)
       };
-      document.getElementById("currentFileLabel").textContent = `الملف المحدد: ${file.name}`;
+      document.getElementById("currentFileLabel").textContent = `${file.name} (${sizeMB} MB) — ${modeText}`;
     });
 
     document.getElementById("postForm").addEventListener("submit", async (e) => {
@@ -757,7 +907,7 @@
       const submitBtn = document.getElementById("submitPostBtn");
       const originalBtnText = submitBtn.textContent;
       submitBtn.disabled = true;
-      submitBtn.textContent = "جاري الرفع...";
+      submitBtn.textContent = "جاري النشر...";
 
       try {
         const editId = document.getElementById("editPostId").value;
@@ -834,10 +984,11 @@
         closeEditorModal();
         showToast(
           remoteOk
-            ? "تم الحفظ والرفع إلى GitHub بنجاح ✅"
-            : "تم الحفظ محلياً (أدخل GitHub Token للرفع إلى المستودع)"
+            ? "تم الرفع والنشر إلى GitHub بنجاح ✅"
+            : "تم الحفظ محلياً (أدخل GitHub Token للنشر العام)"
         );
       } catch (err) {
+        setUploadProgress(false);
         showToast("خطأ: " + err.message);
       } finally {
         submitBtn.disabled = false;
